@@ -1,0 +1,30 @@
+p7.
+(a)
+
+sudo scapy
+
+from scapy.all import *
+
+result, _ = traceroute(["www.example.com", "www.google.com"], maxttl=20)
+result.show()
+(b)
+
+nc example.com 80
+
+HEAD / HTTP/1.1
+Host: example.com
+
+
+nc example.com 80
+
+GET / HTTP/1.1
+Host: example.com
+
+(c)
+
+open zenmap in windows
+
+type in command section
+
+nmap -sn google.com
+nmap -sn 192.168.1.1

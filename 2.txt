@@ -1,0 +1,78 @@
+2a)Hiding Text in Audio using Spectrogram 
+Step-by-Step Procedure (NO SKIPS) 
+1. Open MS Paint. 
+2. Click File → New. 
+3. Fill background with black color. 
+4. Select Text Tool (A). 
+5. Choose white color. 
+6. Type the secret message clearly. 
+7. Click File → Save As → BMP Picture. 
+8. Save as message.bmp. 
+9. Open Coagula Light software. 
+10. Click File → Open. 
+11. Select message.bmp. 
+12. Click Render menu. 
+13. Select Render without stereo (Mono). 
+14. Wait for rendering to complete. 
+15. Click File → Save Sound. 
+16. Save file as output.wav. 
+17. Open Sonic Visualiser. 
+18. Click File → Open. 
+19. Select output.wav. 
+20. Click Layer → Add Spectrogram. 
+21. Adjust frequency and contrast if needed. 
+22. Observe the hidden text appearing in the spectrogram. 
+
+2b)
+from PIL import Image
+img=Image.open("sample.jpg").convert("RGB")
+pixels=img.load()
+message=input("Enter the hidden text: ")
+msg=message+"#"
+bits=''.join(format(ord(c),'08b')for c in msg)
+max_bits=img.width*img.height
+if len(bits)>max_bits:
+    raise ValueError("message too long")
+i=0
+for y in range(img.height):
+    for x in range(img.width):
+        if i<len(bits):
+            r,g,b=pixels[x,y]
+            r=(r&~1)|int(bits[i])
+            pixels[x,y]=(r,g,b)
+            i+=1
+        else:
+            break
+img.save("stego.png")
+print("message hidden successfully")
+
+from PIL import Image
+img=Image.open("stego.png")
+pixels=img.load()
+bits=""
+for y in range(img.height):
+    for x in range(img.width):
+        bits+=str(pixels[x,y][0]&1)
+msg=""
+for i in range(0,len(bits),8):
+    msg+=chr(int(bits[i:i+8],2))
+    if msg.endswith("#"):
+        break
+print("Hidden message:",msg[:-1])
+
+2c)
+openssl genrsa -out key.pri 2048
+cat key.pri
+openssl rsa -in key.pri -noout -text
+openssl rsa -in key.pri -out key.pub -pubout
+cat key.pub
+touch Earth.txt
+gedit Earth.txt
+openssl rsautl -encrypt -inkey key.pub -pubin -in Earth.txt -out Earth.enc
+openssl rsautl -decrypt -inkey key.pri -in Earth.enc -out Earth.dec
+cat Earth.dec
+openssl rand -hex 32 > encryption.key
+openssl rsautl -encrypt -inkey key.pub -pubin -in encryption.key -out encryption.key.enc
+openssl rsautl -decrypt -inkey key.pri -in encryption.key.enc -out encryption.key.dec
+cat encryption.key
+cat encryption.key.dec

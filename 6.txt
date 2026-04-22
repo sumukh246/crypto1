@@ -1,0 +1,40 @@
+p6:
+(a)
+
+open badstore
+open firefox and enter address of badstore
+
+go to login ->
+name : joe@supplier.com
+
+password : iforgot
+
+click login
+
+go to left side previous orders -> open it
+
+type -> ctrl + f
+type 46.95 in search
+
+write the card used values for all 46.95 values in the output
+
+(b)
+
+sudo scapy
+
+from scapy.all import *
+
+packet = sniff(count=10)
+packet.summary()
+
+for i in range(len(packet)):
+    packet[i].show()
+(c)
+
+nc -lvnp 1234
+
+open another terminal
+
+nc localhost 1234
+
+type messages to communicate between terminals

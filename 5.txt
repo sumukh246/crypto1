@@ -1,0 +1,68 @@
+p5.
+(a)
+
+open badstore
+login as admin' --
+
+change in addressbar -> login to admin
+change dropdown to select current users
+click do it
+
+copy password of joe@supplier.com
+
+right click on password select google for search
+select MD5
+do reverse for password
+you can able to see password
+
+come back to badstore
+click what's new on left side
+add 1 item in cart
+click view cart
+
+go to inspect
+storage
+open cookies section
+copy cartid value
+
+go to new tab open urldecoder.org
+put value in this and decode
+decoded value is the output
+result item_id:price:quality
+(b)
+
+sudo scapy
+
+from scapy.all import *
+
+packet = Ether()/IP(dst="192.168.1.1")
+packet.show()
+
+(c)
+
+sudo nano port_scan.sh
+
+write program :
+
+#!/bin/bash
+host="www.example.com"
+
+read -p "Enter the starting port number: " start_port
+read -p "Enter the ending port number: " end_port
+
+for (( port=start_port; port<=end_port; port++ ))
+do
+    echo "Scanning port $port..."
+    nc -zv -w1 "$host" "$port" 2>&1
+done
+
+save with ctrl + s
+ctrl + x to exit
+
+chmod +x port_scan.sh
+./port_scan.sh
+
+after that enter starting port number : 22
+ending port number is : 80
+
+when succeed show the output

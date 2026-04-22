@@ -1,0 +1,40 @@
+p8
+(a)open command prompt in windows
+
+scapy
+
+then write this below code
+
+from scapy.all import *
+
+target_subnet = "192.168.1.0/24"
+
+answered, unanswered = srp(
+    Ether(dst="ff:ff:ff:ff:ff:ff")/ARP(pdst=target_subnet),
+    timeout=2,
+    verbose=False
+)
+
+for sent, received in answered:
+    print(f"Host Up: {received.psrc} MAC: {received.hwsrc}")
+(b)
+nc -l -p 5000
+
+go to browser firefox and search ->
+
+http://localhost:5000
+
+come back to terminal
+
+HTTP/1.1 200 OK
+Content-Type: text/plain
+
+hello world
+
+press ctrl + c
+
+go to browser and see the message
+
+(c)
+nmap 192.168.1.101-120
+nmap 192.168.1.0/24
